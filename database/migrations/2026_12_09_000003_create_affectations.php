@@ -1,0 +1,3 @@
+<?php
+use Illuminate\Database\Migrations\Migration; use Illuminate\Database\Schema\Blueprint; use Illuminate\Support\Facades\Schema;
+return new class extends Migration { public function up():void { Schema::create('affectations',function(Blueprint $t){$t->id('id_affectation');$t->foreignId('id_equipement')->constrained('equipements','id_equipement')->restrictOnDelete();$t->foreignId('id_utilisateur')->constrained('users')->restrictOnDelete();$t->date('date_affectation');$t->date('date_retour')->nullable();$t->text('observation')->nullable();$t->timestamps();$t->index(['id_equipement','date_retour']);}); } public function down():void {Schema::dropIfExists('affectations');} };
